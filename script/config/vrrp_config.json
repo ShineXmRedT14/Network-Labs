@@ -1,0 +1,23 @@
+{
+    "vrrp_config": {
+        "output": "vrrp_setting.rsc",
+        "action": "add",
+        "vrrp_name": "vrrp",
+        "priority": "200",
+
+        "interfaces": [
+            "vnet10;10",
+            "vnet20;20"
+        ],
+
+        "gateways": [
+            "192.168.1.2/32;10",
+            "192.168.2.2/32;20"
+        ],
+
+        "vrrp_ids": [
+            "10",
+            "20"
+        ]
+    }
+}

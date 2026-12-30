@@ -1,0 +1,33 @@
+{
+    "vlan_config": {
+        "output": "vlan_setting.rsc",
+        "action": "add",
+        "bridge_name": "mikroTik",
+        "vlan_name": "vnet",
+        "vlan_filtering": true,
+
+        "ports": {
+            "tagged": [
+                "mikroTik;10",
+                "mikroTik;20",
+                "ether1;10",
+                "ether2;10",
+                "ether3;10",
+                "ether1;20",
+                "ether2;20",
+                "ether3;20"
+            ],
+            "untagged": ["None;10", "None;20"]
+        },
+
+        "gateways": [
+            "192.168.1.2/24;10",
+            "192.168.2.2/24;20"
+        ],
+
+        "vlan_ids": [
+            "10",
+            "20"
+        ]
+    }
+}

@@ -1,0 +1,25 @@
+{
+    "dhcp_config": {
+        "output": "dhcp_setting.rsc",
+        "action": "add",
+        "bridge_name": "mikroTik",
+        "pool_name": "pool-dhcp",
+        "dhcp_name": "dhcp-mikroTik",
+        "gateway": "192.168.1.1",
+        "address": "192.168.1.0/24",
+        "dns_allow": true,
+        "dns_wan_security": false,
+        "wan_port": "None",
+        "_comment": "Enter wan port if dns_wan_security is true",
+
+        "ranges": {
+            "start": "192.168.1.100",
+            "end": "192.168.1.200"
+        },
+
+        "dns_server": [
+            "8.8.8.8",
+            "1.1.1.1"
+        ]
+    }
+}

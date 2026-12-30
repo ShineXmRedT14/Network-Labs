@@ -1,0 +1,15 @@
+{
+    "bridge_config": {
+        "output": "bridge_setting.rsc",
+        "action": "add",
+        "bridge_name": "mikroTik",
+        "protocol": "rstp",
+        "ip": "None",
+
+        "ports": [
+            "ether1",
+            "ether2",
+            "ether3"
+        ]
+    }
+}

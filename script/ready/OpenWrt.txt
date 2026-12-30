@@ -1,0 +1,23 @@
+uci -q delete network.wan
+uci -q delete network.wan6
+
+for p in eth0 eth1 eth2 eth3; do uci add_list network.@device[0].ports="$p"; done
+for p in eth0 eth1 eth2 eth3 eth4 eth5 eth6 eth7; do uci add_list network.@device[0].ports="$p"; done
+
+uci set network.@device[0].vlan_filtering='1'
+
+uci add network bridge-vlan
+uci set network.@bridge-vlan[0].device='br-lan'
+uci set network.@bridge-vlan[0].vlan='10'
+uci add_list network.@bridge-vlan[0].ports='eth0:t'
+uci add_list network.@bridge-vlan[0].ports='eth1:t'
+for p in eth2 eth3; do uci add_list network.@bridge-vlan[0].ports="$p:u*"; done
+
+uci set network.lan.device='br-lan.10'
+uci set network.lan.ipaddr='192.168.1.10/24'
+uci set network.lan.gateway='192.168.1.1'
+uci add_list network.lan.dns='192.168.1.1'
+
+uci set network.@device[0].stp='1'
+
+uci set dhcp.lan.ignore='1'

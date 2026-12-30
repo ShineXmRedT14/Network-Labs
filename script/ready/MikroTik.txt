@@ -1,0 +1,19 @@
+/ip pool add name=pool-dhcp10 ranges=192.168.1.100-192.168.1.150
+/ip pool add name=pool-dhcp20 ranges=192.168.2.100-192.168.2.150
+
+/ip pool add name=pool-dhcp10 ranges=192.168.1.160-192.168.1.210
+/ip pool add name=pool-dhcp20 ranges=192.168.2.160-192.168.2.210
+
+/interface vrrp add interface=vnet10 name=vrrp10 vrid=10 priority=200
+/interface vrrp add interface=vnet20 name=vrrp20 vrid=20 priority=200
+
+/ip address add address=192.168.1.1/32 interface=vrrp10
+/ip address add address=192.168.2.1/32 interface=vrrp20
+
+/ip dhcp-server network add address=192.168.1.0/24 gateway=192.168.1.1 dns-server=8.8.8.8,1.1.1.1
+/ip dhcp-server network add address=192.168.2.0/24 gateway=192.168.2.1 dns-server=8.8.8.8,1.1.1.1
+
+/ip dhcp-server add name=dhcp-mikroTik10 interface=vnet10 address-pool=pool-dhcp10 disabled=no
+/ip dhcp-server add name=dhcp-mikroTik20 interface=vnet20 address-pool=pool-dhcp20 disabled=no
+
+/ip dns set servers=8.8.8.8,1.1.1.1 allow-remote-requests=yes
